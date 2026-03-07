@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Github, ArrowRight, LockKeyhole, Mail, Lock, ShieldCheck, Globe, Users } from 'lucide-react'
+import { Github, ArrowRight, LockKeyhole, Mail, Lock, ShieldCheck, Globe, Users, MessageCircle, ExternalLink } from 'lucide-react'
 import { LoadingOverlay } from '@/components/shared/LoadingOverlay'
 import { useAuthStore } from '@/store/authStore'
 
@@ -34,8 +34,11 @@ const TRUST_POINTS = [
 
 export default function UserLoginPage() {
   const router = useRouter()
-  const { login, isLoading, error: storeError, setError: setStoreError, clearError } = useAuthStore()
+  const { login, isLoading, clearError } = useAuthStore()
   const [error, setError] = useState<string | null>(null)
+  
+  // ÉTAT POUR LE MODAL DE CONTACT
+  const [showContactModal, setShowContactModal] = useState(false)
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -52,24 +55,8 @@ export default function UserLoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    clearError()
-    setError(null)
-
-    try {
-      await login({ email: formData.email, password: formData.password }, formData.remember)
-      router.push('/dashboard')
-    } catch (err: any) {
-      // Gestion centralisée des erreurs
-      if (err?.response?.status === 401 || err?.message?.toLowerCase().includes('credential')) {
-        setError("Email ou mot de passe incorrect.")
-      } else if (err?.response?.status === 403) {
-        setError("Compte désactivé. Contactez l'administrateur.")
-      } else {
-        setError("Une erreur est survenue lors de la connexion.")
-      }
-      // Optionnel : stocker dans le store
-      setStoreError(err?.message || "Erreur inconnue")
-    }
+    // Interception pour le dev
+    setShowContactModal(true)
   }
 
   return (
@@ -77,6 +64,71 @@ export default function UserLoginPage() {
       className="relative flex min-h-screen items-center justify-center bg-[#F9FAFB] px-4 py-12 text-slate-900 overflow-hidden"
       onMouseMove={handleMouseMove}
     >
+      {/* MODAL CONTACT DÉVELOPPEUR */}
+<AnimatePresence>
+  {showContactModal && (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md">
+      <motion.div
+        initial={{ scale: 0.92, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.92, opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="bg-white rounded-[2rem] p-8 max-w-sm w-full shadow-2xl border border-slate-100 text-center"
+      >
+        {/* ICON */}
+        <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+          <MessageCircle className="text-green-600 w-8 h-8" />
+        </div>
+
+        {/* TITLE */}
+        <h3 className="text-2xl font-bold text-slate-900 mb-2">
+          Backend en déploiement
+        </h3>
+
+        {/* TEXT */}
+        <p className="text-slate-500 mb-8 leading-relaxed">
+          Cette démo montre uniquement l’interface utilisateur.  
+          Le backend est actuellement en cours de déploiement.
+        </p>
+
+        {/* ACTIONS */}
+        <div className="space-y-3">
+
+          {/* PORTFOLIO */}
+          <a
+            href="https://aglan-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200"
+          >
+            Voir mon portfolio
+            <ExternalLink size={18} />
+          </a>
+
+          {/* WHATSAPP */}
+          <a
+            href="https://wa.me/22898801667?text=Bonjour%20je%20viens%20de%20voir%20SecureVault%20et%20je%20veux%20plus%20d'informations"
+            target="_blank"
+            className="flex items-center justify-center gap-2 w-full py-4 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition shadow-lg shadow-green-200"
+          >
+            Contacter sur WhatsApp
+            <MessageCircle size={18} />
+          </a>
+
+          {/* CLOSE */}
+          <button
+            onClick={() => setShowContactModal(false)}
+            className="text-slate-400 text-sm font-medium hover:text-slate-600 pt-2"
+          >
+            Fermer
+          </button>
+
+        </div>
+      </motion.div>
+    </div>
+  )}
+</AnimatePresence>
+
       <LoadingOverlay
         isVisible={isLoading}
         message="Connexion en cours..."
@@ -148,8 +200,6 @@ export default function UserLoginPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
-
-                {/* EMAIL */}
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Email</Label>
                   <div className="relative">
@@ -170,11 +220,10 @@ export default function UserLoginPage() {
                   </div>
                 </div>
 
-                {/* MOT DE PASSE */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between ml-1">
                     <Label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-slate-500">Mot de passe</Label>
-                    <Link href="/auth/forgot-password" className="text-xs font-bold text-blue-600 hover:text-blue-700">Oublié ?</Link>
+                    <button type="button" onClick={() => setShowContactModal(true)} className="text-xs font-bold text-blue-600 hover:text-blue-700">Oublié ?</button>
                   </div>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -194,7 +243,6 @@ export default function UserLoginPage() {
                   </div>
                 </div>
 
-                {/* REMEMBER ME */}
                 <div className="flex items-center gap-2 py-1 ml-1">
                   <Checkbox
                     id="remember"
@@ -207,17 +255,6 @@ export default function UserLoginPage() {
                   </Label>
                 </div>
 
-                {/* ERREUR API */}
-                {error && (
-                  <motion.p
-                    initial={{ opacity: 0, y: -5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-sm text-red-500 text-center bg-red-50 p-3 rounded-xl border border-red-100 font-medium"
-                  >
-                    {error}
-                  </motion.p>
-                )}
-
                 <Button
                   type="submit"
                   disabled={isLoading}
@@ -227,7 +264,6 @@ export default function UserLoginPage() {
                 </Button>
               </form>
 
-              {/* Séparateur et Social Logins */}
               <div className="relative my-8">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t border-slate-100" />
@@ -238,8 +274,12 @@ export default function UserLoginPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline" type="button" asChild className="h-12 border-slate-200 hover:bg-slate-50 rounded-xl text-slate-600 gap-2 font-bold transition-all active:scale-95">
-                  <a href="http://localhost:8080/oauth2/authorization/google">
+                <Button 
+                  variant="outline" 
+                  type="button" 
+                  onClick={() => setShowContactModal(true)} 
+                  className="h-12 border-slate-200 hover:bg-slate-50 rounded-xl text-slate-600 gap-2 font-bold transition-all active:scale-95"
+                >
                     <svg className="h-4 w-4" viewBox="0 0 24 24">
                       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                       <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -247,14 +287,16 @@ export default function UserLoginPage() {
                       <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                     </svg>
                     Google
-                  </a>
                 </Button>
 
-                <Button variant="outline" type="button" asChild className="h-12 border-slate-200 hover:bg-slate-50 rounded-xl text-slate-600 gap-2 font-bold transition-all active:scale-95">
-                  <a href="http://localhost:8080/oauth2/authorization/github">
-                    <Github className="h-4 w-4 text-slate-900" />
-                    GitHub
-                  </a>
+                <Button 
+                  variant="outline" 
+                  type="button" 
+                  onClick={() => setShowContactModal(true)} 
+                  className="h-12 border-slate-200 hover:bg-slate-50 rounded-xl text-slate-600 gap-2 font-bold transition-all active:scale-95"
+                >
+                  <Github className="h-4 w-4 text-slate-900" />
+                  GitHub
                 </Button>
               </div>
 
@@ -276,7 +318,6 @@ export default function UserLoginPage() {
             </span>
           </div>
         </div>
-
       </div>
     </div>
   )
