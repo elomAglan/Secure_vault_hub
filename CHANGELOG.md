@@ -23,6 +23,8 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - Les erreurs TypeScript ne sont plus ignorées au build.
 
 ### Corrigé
+- Textes du site alignés sur les fonctionnalités réelles : retrait des affirmations non vérifiées (certifications SOC2/RGPD, « 10 000+ » utilisateurs, 99,9 % de disponibilité, latence, AES-256, SSO/MFA non disponibles) et des promesses commerciales de la FAQ Tarifs.
+- Nom du paquet SDK harmonisé (`@vaultsecure/js`).
 - « Se souvenir de moi » : les jetons étaient enregistrés à la fois en `localStorage` et en `sessionStorage`.
 - Le refresh token n'est plus stocké dans un cookie.
 - Les jetons OAuth ne restent plus dans l'URL ni dans l'historique.

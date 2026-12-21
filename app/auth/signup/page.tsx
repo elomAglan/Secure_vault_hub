@@ -77,7 +77,7 @@ export default function UserSignupPage() {
   const steps = [
     { icon: Zap, title: "Créez votre compte", desc: "Accès instantané à votre coffre." },
     { icon: Code, title: "Intégrez le SDK", desc: "Copiez-collez 3 lignes de code." },
-    { icon: Lock, title: "Sécurisez vos users", desc: "Authentification AES-256 active." }
+    { icon: Lock, title: "Sécurisez vos users", desc: "Email, Google ou GitHub, au choix." }
   ]
 
   return (
@@ -90,7 +90,7 @@ export default function UserSignupPage() {
       <LoadingOverlay
         isVisible={isLoading}
         message="Création de votre compte..."
-        subMessage="Chiffrement de vos données en cours"
+        subMessage="Configuration de votre espace"
       />
 
       <motion.div
@@ -257,7 +257,7 @@ export default function UserSignupPage() {
           <div className="mt-8 flex items-center gap-2 px-4 py-2 bg-slate-100/50 rounded-full border border-slate-200/60">
             <ShieldCheck className="h-4 w-4 text-blue-600" />
             <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
-              Sécurisé par <span className="text-slate-900">SecureVault</span> AES-256
+              Connexion chiffrée <span className="text-slate-900">HTTPS</span>
             </span>
           </div>
         </div>

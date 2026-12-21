@@ -429,7 +429,7 @@ export const mockPricingPlans = [
     description: 'For growing applications',
     features: [
       'Up to 10,000 users',
-      'All auth methods (OAuth, Magic Links)',
+      'OAuth (Google, GitHub)',
       'Email support',
       'Monthly login limit: 1,000,000',
       'Advanced analytics',

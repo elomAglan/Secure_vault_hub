@@ -19,18 +19,18 @@ import { DEMO_MODE, safeRedirectPath } from '@/lib/config'
 const TRUST_POINTS = [
   {
     icon: ShieldCheck,
-    title: "Coffre-fort certifié",
-    desc: "Vos données sont protégées par un chiffrement AES-256 de bout en bout, certifié SOC2 et RGPD.",
+    title: "Session protégée",
+    desc: "Votre jeton d'accès est renouvelé automatiquement et effacé de ce navigateur à la déconnexion.",
   },
   {
     icon: Globe,
     title: "Accessible partout",
-    desc: "Connectez-vous depuis n'importe quel appareil. Votre session est synchronisée en temps réel.",
+    desc: "Connectez-vous depuis n'importe quel appareil avec votre email, Google ou GitHub.",
   },
   {
     icon: Users,
-    title: "Adopté par 10 000+ équipes",
-    desc: "Des startups aux grandes entreprises, SecureVault s'adapte à chaque contexte métier.",
+    title: "Pensé pour les équipes",
+    desc: "Invitez vos collaborateurs et gérez plusieurs projets depuis un seul tableau de bord.",
   },
 ]
 
@@ -263,7 +263,7 @@ export default function UserLoginPage() {
           <div className="mt-8 flex items-center gap-2 px-4 py-2 bg-slate-100/50 rounded-full border border-slate-200/60">
             <LockKeyhole className="h-4 w-4 text-blue-600" />
             <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
-              Session chiffrée <span className="text-slate-900">AES-256</span>
+              Connexion chiffrée <span className="text-slate-900">HTTPS</span>
             </span>
           </div>
         </div>

@@ -24,28 +24,24 @@ export default function PricingPage() {
 
   const faqs = [
     {
-      question: 'Puis-je changer de forfait à tout moment ?',
-      answer: 'Oui, vous pouvez passer au forfait supérieur ou inférieur quand vous le souhaitez. Les changements sont immédiats.',
+      question: 'SecureVault est-il déjà disponible ?',
+      answer: 'Pas encore : le service est en cours de déploiement. L’interface est consultable en démo ; contactez-nous pour suivre le lancement.',
     },
     {
-      question: 'Proposez-vous des réductions pour un paiement annuel ?',
-      answer: 'Oui, nous offrons une réduction de 20% lorsque vous choisissez la facturation annuelle.',
+      question: 'Les tarifs sont-ils définitifs ?',
+      answer: 'Non, les tarifs affichés sont indicatifs et peuvent évoluer d’ici le lancement. Aucun paiement n’est demandé pour le moment.',
     },
     {
-      question: 'Y a-t-il un essai gratuit ?',
-      answer: 'Absolument, tous nos forfaits Pro incluent un essai gratuit de 14 jours. Aucune carte de crédit requise.',
+      question: 'Puis-je commencer gratuitement ?',
+      answer: 'Oui, un forfait gratuit est prévu pour démarrer et tester l’intégration dans votre application.',
     },
     {
-      question: 'Quels modes de paiement acceptez-vous ?',
-      answer: 'Nous acceptons toutes les cartes bancaires majeures, les virements et les bons de commande pour les entreprises.',
+      question: 'Quelles méthodes de connexion sont incluses ?',
+      answer: 'Email et mot de passe, Google et GitHub. Les magic links, les passkeys et la double authentification (2FA) sont en préparation.',
     },
     {
-      question: 'Proposez-vous des remboursements ?',
-      answer: 'Nous offrons une garantie satisfait ou remboursé de 30 jours sur les forfaits payants.',
-    },
-    {
-      question: 'Qu’est-ce qui est inclus dans le forfait Entreprise ?',
-      answer: 'Les plans Entreprise incluent des fonctionnalités sur mesure, un support dédié et des garanties de service (SLA).',
+      question: 'Que comprend le forfait Entreprise ?',
+      answer: 'Un accompagnement sur mesure, défini avec vous selon vos besoins : contactez-nous pour en parler.',
     },
   ]
 

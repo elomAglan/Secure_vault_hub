@@ -12,7 +12,7 @@ interface LoadingOverlayProps {
 export function LoadingOverlay({
     isVisible,
     message = 'Création de votre compte...',
-    subMessage = 'Chiffrement de vos données en cours',
+    subMessage = 'Veuillez patienter',
 }: LoadingOverlayProps) {
     return (
         <AnimatePresence>

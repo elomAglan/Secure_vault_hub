@@ -37,13 +37,13 @@ export default function LandingPage() {
   const features = [
     {
       icon: Shield,
-      title: "Sécurité maximale",
-      desc: "Chiffrement AES-256, conformité RGPD et SOC2"
+      title: "Sessions sécurisées",
+      desc: "Jetons JWT avec renouvellement automatique par refresh token"
     },
     {
       icon: Zap,
-      title: "Performance",
-      desc: "Authentification en < 100ms grâce à notre edge network"
+      title: "Intégration rapide",
+      desc: "SDK JavaScript et API REST documentée"
     },
     {
       icon: Users,
@@ -52,23 +52,23 @@ export default function LandingPage() {
     },
     {
       icon: Lock,
-      title: "SSO Enterprise",
-      desc: "SAML, OIDC, Active Directory, Google Workspace"
+      title: "Connexion sociale",
+      desc: "Email et mot de passe, Google et GitHub"
     },
     {
       icon: Key,
-      title: "MFA adaptatif",
-      desc: "Biométrie, SMS, TOTP, clés de sécurité"
+      title: "Vérification d'email",
+      desc: "Confirmation d'adresse et réinitialisation du mot de passe"
     },
     {
       icon: Cloud,
-      title: "Cloud hybride",
-      desc: "Déployez sur notre cloud ou le vôtre"
+      title: "Webhooks",
+      desc: "Recevez les événements de vos utilisateurs sur vos serveurs"
     }
   ]
 
   const steps = [
-    { title: "Installez le SDK", desc: "npm install @securevault/sdk", icon: <Code className="w-5 h-5" /> },
+    { title: "Installez le SDK", desc: "npm install @vaultsecure/js", icon: <Code className="w-5 h-5" /> },
     { title: "Configurez les clés", desc: "Ajoutez vos identifiants API dans votre .env", icon: <Lock className="w-5 h-5" /> },
     { title: "Ajoutez le Provider", desc: "Enveloppez votre application avec notre AuthProvider", icon: <Users className="w-5 h-5" /> },
     { title: "Déployez", desc: "Vos utilisateurs sont sécurisés en 5 minutes", icon: <Zap className="w-5 h-5" /> },
@@ -126,9 +126,9 @@ export default function LandingPage() {
               {/* Stats rapides */}
               <div className="mt-8 flex gap-8">
                 {[
-                  { value: "10K+", label: "Développeurs" },
-                  { value: "99.9%", label: "Disponibilité" },
-                  { value: "<100ms", label: "Latence" },
+                  { value: "3", label: "Méthodes de connexion" },
+                  { value: "JWT", label: "Sessions renouvelées" },
+                  { value: "REST", label: "API documentée" },
                 ].map((stat) => (
                   <div key={stat.label}>
                     <p className="text-2xl font-extrabold text-slate-900">{stat.value}</p>
@@ -195,8 +195,8 @@ export default function LandingPage() {
                     <Shield className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-900">Chiffrement AES-256</p>
-                    <p className="text-xs text-slate-500">Conformité RGPD &amp; SOC2 certifiée</p>
+                    <p className="text-xs font-bold text-slate-900">Sessions JWT sécurisées</p>
+                    <p className="text-xs text-slate-500">Access token et refresh token renouvelés automatiquement</p>
                   </div>
                   <div className="ml-auto flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
@@ -390,7 +390,7 @@ export default function LandingPage() {
               Prêt à sécuriser votre futur ?
             </h2>
             <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">
-              Rejoignez plus de 10,000 développeurs qui font confiance à SecureVault pour leur sécurité.
+              Ajoutez l'inscription, la connexion et l'OAuth à votre application en quelques minutes.
             </p>
 
             <Button

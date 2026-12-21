@@ -35,8 +35,8 @@ export default function SecurityPage() {
       icon: RefreshCcw
     },
     {
-      title: "Chiffrement AES-256",
-      desc: "Toutes les données sensibles sont chiffrées au repos en utilisant l'algorithme AES-256.",
+      title: "Jetons à durée limitée",
+      desc: "Les access tokens expirent et sont renouvelés automatiquement grâce au refresh token. La déconnexion efface la session du navigateur.",
       icon: Lock
     }
   ]
@@ -96,7 +96,7 @@ export default function SecurityPage() {
               </p>
               <div className="relative group">
                 <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-slate-100 text-[13px]">
-                  <code>{`// Exemple de hachage côté client
+                  <code>{`// Exemple de masquage côté client
 const securedEmail = vault.utils.mask(user.email)`}</code>
                 </pre>
                 <button 

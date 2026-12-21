@@ -24,14 +24,14 @@ export default function FeaturesPage() {
   }
 
   const features = [
-    { icon: Shield, title: 'Sécurité Entreprise', description: 'Chiffrement de haut niveau et audits réguliers pour vos données.' },
+    { icon: Shield, title: 'Authentification complète', description: 'Email et mot de passe, Google, GitHub, vérification d’email et mot de passe oublié.' },
     { icon: Users, title: 'Multi-tenant', description: 'Gérez plusieurs applications via un seul tableau de bord.' },
-    { icon: Zap, title: 'Ultra Rapide', description: 'Authentification globale en moins d’une milliseconde.' },
-    { icon: Code, title: 'API Simple', description: 'Documentation complète et SDKs pour tous vos langages.' },
-    { icon: Lock, title: 'Zero Trust', description: 'Contrôle total sur les politiques et la gestion des sessions.' },
-    { icon: BarChart3, title: 'Analyses', description: 'Suivi en temps réel des connexions et des événements.' },
-    { icon: Globe, title: 'Échelle Mondiale', description: 'Infrastructure résiliente capable de gérer des millions de requêtes.' },
-    { icon: Smartphone, title: 'Multi-appareil', description: 'Expérience fluide sur Web, iOS, Android et Desktop.' },
+    { icon: Zap, title: 'Intégration rapide', description: 'Quelques lignes avec le SDK JavaScript pour ajouter la connexion.' },
+    { icon: Code, title: 'API Simple', description: 'API REST documentée et SDK JavaScript.' },
+    { icon: Lock, title: 'Contrôle des sessions', description: 'Consultez et révoquez les sessions actives de vos utilisateurs.' },
+    { icon: BarChart3, title: 'Journal d’activité', description: 'Historique des connexions et des événements de vos projets.' },
+    { icon: Globe, title: 'Webhooks', description: 'Recevez les événements de vos utilisateurs sur vos serveurs.' },
+    { icon: Smartphone, title: 'Responsive', description: 'Pages de connexion adaptées au mobile comme au desktop.' },
   ]
 
   return (
