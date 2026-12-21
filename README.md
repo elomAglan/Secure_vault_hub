@@ -1,6 +1,7 @@
 # SecureVault — Frontend
 
 [![CI](https://github.com/elomAglan/Secure_vault_hub/actions/workflows/ci.yml/badge.svg)](https://github.com/elomAglan/Secure_vault_hub/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](./LICENSE)
 
 Frontend de **SecureVault**, une plateforme d'authentification *as-a-service* (dans l'esprit de Clerk ou Auth0) : les développeurs créent un projet, récupèrent leurs clés et intègrent l'inscription, la connexion et l'OAuth à leur application grâce au SDK `@vaultsecure/js`.
 
@@ -105,6 +106,16 @@ vault.handleOAuthCallback()
 await vault.forgotPassword(email)
 await vault.resetPassword(token, newPassword)
 ```
+
+## Contribuer
+
+Les contributions sont les bienvenues : lisez le [guide de contribution](./CONTRIBUTING.md) et la [charte de bonne conduite](./CODE_OF_CONDUCT.md). Les changements notables sont listés dans le [CHANGELOG](./CHANGELOG.md).
+
+Pour signaler une faille de sécurité, suivez la [politique de sécurité](./SECURITY.md) : n’ouvrez pas d’issue publique.
+
+## Licence
+
+[MIT](./LICENSE) © Elom AGLAN
 
 ## Contact
 

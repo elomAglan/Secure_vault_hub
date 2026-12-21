@@ -1,0 +1,10 @@
+# Propriétaires du code : demandés automatiquement en revue sur chaque Pull Request.
+*                @elomAglan
+
+# Zones sensibles (authentification et sécurité)
+/lib/api.ts      @elomAglan
+/lib/auth.ts     @elomAglan
+/lib/config.ts   @elomAglan
+/proxy.ts        @elomAglan
+/app/auth/       @elomAglan
+/.github/        @elomAglan

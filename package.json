@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Frontend de SecureVault, plateforme d’authentification as-a-service (Next.js).",
+  "license": "MIT",
+  "author": "Elom AGLAN",
   "engines": {
     "node": ">=20.9"
   },
