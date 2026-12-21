@@ -77,7 +77,7 @@ const authMethods: AuthMethod[] = [
 ]
 
 export default function AuthenticationPage() {
-  const { projects, fetchProjects, updateProject, isLoading } = useProjectStore()
+  const { projects, fetchProjects, updateProject } = useProjectStore()
   const [selectedId, setSelectedId] = useState<string>('')
   const [providers, setProviders] = useState<AuthProvider[]>(['PASSWORD'])
   const [isSaving, setIsSaving] = useState(false)

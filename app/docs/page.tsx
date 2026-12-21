@@ -5,25 +5,29 @@ import { motion } from 'framer-motion'
 import { Copy, Check, Terminal, CheckCircle2, Lightbulb, Mail, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-export default function DocsPage() {
-  const [copiedId, setCopiedId] = useState<string | null>(null)
+/** Bloc de code avec bouton "Copier". Défini hors du rendu de la page :
+ * sinon React le recrée (et le démonte) à chaque rendu. */
+function CodeBlock({ code }: { code: string; id?: string }) {
+  const [copied, setCopied] = useState(false)
 
-  const copyToClipboard = (text: string, id: string) => {
-    navigator.clipboard.writeText(text)
-    setCopiedId(id)
-    setTimeout(() => setCopiedId(null), 2000)
+  const copy = () => {
+    navigator.clipboard.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
   }
 
-  const CodeBlock = ({ code, id }: { code: string; id: string }) => (
+  return (
     <div className="relative group">
       <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-slate-100 text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
       <button
-        onClick={() => copyToClipboard(code, id)}
+        type="button"
+        onClick={copy}
+        aria-label="Copier le code"
         className="absolute right-4 top-4 transition-all duration-200"
       >
-        {copiedId === id ? (
+        {copied ? (
           <div className="flex items-center gap-1.5 text-green-400">
             <span className="text-[10px] font-bold uppercase tracking-wider">Copié !</span>
             <Check className="h-4 w-4" />
@@ -34,7 +38,9 @@ export default function DocsPage() {
       </button>
     </div>
   )
+}
 
+export default function DocsPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-4 text-slate-900">
       <motion.div

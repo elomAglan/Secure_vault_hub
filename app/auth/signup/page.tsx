@@ -1,20 +1,22 @@
 'use client'
 
 import React, { useState } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Check, X, ArrowRight, ShieldCheck, Zap, Code, Lock, MessageCircle, ExternalLink } from 'lucide-react'
+import { Check, X, ArrowRight, ShieldCheck, Zap, Code, Lock } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
+import { DemoBackendModal } from '@/components/shared/demo-backend-modal'
+import { DEMO_MODE } from '@/lib/config'
 import { useRouter } from 'next/navigation'
 import { LoadingOverlay } from '@/components/shared/LoadingOverlay'
 
 export default function UserSignupPage() {
-  const { register, isLoading, error, clearError } = useAuthStore()
+  const { register, isLoading, clearError } = useAuthStore()
   const router = useRouter()
   
   // ÉTAT POUR LE MODAL DE CONTACT
@@ -44,18 +46,23 @@ export default function UserSignupPage() {
     setFormData({ ...formData, [name]: value })
   }
 
-  // INTERCEPTION DU SUBMIT
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Puisque le backend n'est pas prêt, on affiche le modal au lieu d'appeler register()
-    setShowContactModal(true)
-    
-    /* Commenté pour le moment :
+
+    // Backend pas encore branché : on affiche la fenêtre de contact
+    if (DEMO_MODE) {
+      setShowContactModal(true)
+      return
+    }
+
+    if (!isStrongPassword) return
+
     try {
-      await register(...)
+      await register(formData)
       router.push('/first_app?from=register')
-    } catch {} 
-    */
+    } catch {
+      // Le message d'erreur est déjà affiché par le store (toast)
+    }
   }
 
   const passwordStrength = {
@@ -78,72 +85,7 @@ export default function UserSignupPage() {
       className="relative flex min-h-screen items-center justify-center bg-[#F9FAFB] px-4 py-12 text-slate-900 overflow-hidden"
       onMouseMove={handleMouseMove}
     >
-      {/* MODAL CONTACT */}
-<AnimatePresence>
-  {showContactModal && (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md">
-      <motion.div
-        initial={{ scale: 0.92, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.92, opacity: 0 }}
-        transition={{ duration: 0.25 }}
-        className="bg-white rounded-[2rem] p-8 max-w-sm w-full shadow-2xl border border-slate-100 text-center"
-      >
-
-        {/* ICON */}
-        <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
-          <MessageCircle className="text-green-600 w-8 h-8" />
-        </div>
-
-        {/* TITLE */}
-        <h3 className="text-2xl font-bold text-slate-900 mb-2">
-          Backend en déploiement
-        </h3>
-
-        {/* DESCRIPTION */}
-        <p className="text-slate-500 mb-8 leading-relaxed">
-          Le backend est actuellement en cours de déploiement.  
-          Cette démo présente uniquement l’interface utilisateur.
-        </p>
-
-        {/* ACTIONS */}
-        <div className="space-y-3">
-
-          {/* PORTFOLIO */}
-          <a
-            href="https://aglan-portfolio.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200"
-          >
-            Voir mon portfolio
-            <ExternalLink size={18} />
-          </a>
-
-          {/* WHATSAPP */}
-          <a
-            href="https://wa.me/22898801667?text=Bonjour%20je%20viens%20de%20voir%20SecureVault%20et%20je%20veux%20plus%20d'informations"
-            target="_blank"
-            className="flex items-center justify-center gap-2 w-full py-4 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition shadow-lg shadow-green-200"
-          >
-            Contacter sur WhatsApp
-            <MessageCircle size={18} />
-          </a>
-
-          {/* CLOSE */}
-          <button
-            onClick={() => setShowContactModal(false)}
-            className="text-slate-400 text-sm font-medium hover:text-slate-600 pt-2"
-          >
-            Fermer
-          </button>
-
-        </div>
-
-      </motion.div>
-    </div>
-  )}
-</AnimatePresence>
+      <DemoBackendModal open={showContactModal} onClose={() => setShowContactModal(false)} />
 
       <LoadingOverlay
         isVisible={isLoading}

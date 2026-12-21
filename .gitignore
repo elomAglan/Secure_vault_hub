@@ -1,10 +1,28 @@
-# v0 runtime files (should only exist in preview, not in git)
+# Dépendances
+node_modules/
+
+# Build Next.js
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Variables d'environnement (modèle : .env.example)
+.env
+.env*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Divers
+*.zip
+.DS_Store
+.vscode/
+.idea/
+coverage/
+
+# Fichiers d'exécution v0 (prévisualisation uniquement)
 __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
-
-# Common ignores
-node_modules/
-.next/
-.env*.local
-.DS_Store

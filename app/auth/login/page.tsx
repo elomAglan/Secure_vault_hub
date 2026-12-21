@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -10,9 +10,11 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Github, ArrowRight, LockKeyhole, Mail, Lock, ShieldCheck, Globe, Users, MessageCircle, ExternalLink } from 'lucide-react'
+import { Github, ArrowRight, LockKeyhole, Mail, Lock, ShieldCheck, Globe, Users } from 'lucide-react'
 import { LoadingOverlay } from '@/components/shared/LoadingOverlay'
 import { useAuthStore } from '@/store/authStore'
+import { DemoBackendModal } from '@/components/shared/demo-backend-modal'
+import { DEMO_MODE, safeRedirectPath } from '@/lib/config'
 
 const TRUST_POINTS = [
   {
@@ -35,7 +37,6 @@ const TRUST_POINTS = [
 export default function UserLoginPage() {
   const router = useRouter()
   const { login, isLoading, clearError } = useAuthStore()
-  const [error, setError] = useState<string | null>(null)
   
   // ÉTAT POUR LE MODAL DE CONTACT
   const [showContactModal, setShowContactModal] = useState(false)
@@ -55,8 +56,21 @@ export default function UserLoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Interception pour le dev
-    setShowContactModal(true)
+
+    // Backend pas encore branché : on affiche la fenêtre de contact
+    if (DEMO_MODE) {
+      setShowContactModal(true)
+      return
+    }
+
+    try {
+      await login(formData)
+      // Retour à la page demandée avant la redirection vers le login (proxy.ts)
+      const next = new URLSearchParams(window.location.search).get('next')
+      router.push(safeRedirectPath(next))
+    } catch {
+      // Le message d'erreur est déjà affiché par le store (toast)
+    }
   }
 
   return (
@@ -64,70 +78,7 @@ export default function UserLoginPage() {
       className="relative flex min-h-screen items-center justify-center bg-[#F9FAFB] px-4 py-12 text-slate-900 overflow-hidden"
       onMouseMove={handleMouseMove}
     >
-      {/* MODAL CONTACT DÉVELOPPEUR */}
-<AnimatePresence>
-  {showContactModal && (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md">
-      <motion.div
-        initial={{ scale: 0.92, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.92, opacity: 0 }}
-        transition={{ duration: 0.25 }}
-        className="bg-white rounded-[2rem] p-8 max-w-sm w-full shadow-2xl border border-slate-100 text-center"
-      >
-        {/* ICON */}
-        <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
-          <MessageCircle className="text-green-600 w-8 h-8" />
-        </div>
-
-        {/* TITLE */}
-        <h3 className="text-2xl font-bold text-slate-900 mb-2">
-          Backend en déploiement
-        </h3>
-
-        {/* TEXT */}
-        <p className="text-slate-500 mb-8 leading-relaxed">
-          Cette démo montre uniquement l’interface utilisateur.  
-          Le backend est actuellement en cours de déploiement.
-        </p>
-
-        {/* ACTIONS */}
-        <div className="space-y-3">
-
-          {/* PORTFOLIO */}
-          <a
-            href="https://aglan-portfolio.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200"
-          >
-            Voir mon portfolio
-            <ExternalLink size={18} />
-          </a>
-
-          {/* WHATSAPP */}
-          <a
-            href="https://wa.me/22898801667?text=Bonjour%20je%20viens%20de%20voir%20SecureVault%20et%20je%20veux%20plus%20d'informations"
-            target="_blank"
-            className="flex items-center justify-center gap-2 w-full py-4 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition shadow-lg shadow-green-200"
-          >
-            Contacter sur WhatsApp
-            <MessageCircle size={18} />
-          </a>
-
-          {/* CLOSE */}
-          <button
-            onClick={() => setShowContactModal(false)}
-            className="text-slate-400 text-sm font-medium hover:text-slate-600 pt-2"
-          >
-            Fermer
-          </button>
-
-        </div>
-      </motion.div>
-    </div>
-  )}
-</AnimatePresence>
+      <DemoBackendModal open={showContactModal} onClose={() => setShowContactModal(false)} />
 
       <LoadingOverlay
         isVisible={isLoading}
@@ -212,7 +163,6 @@ export default function UserLoginPage() {
                       value={formData.email}
                       onChange={(e) => {
                         clearError()
-                        setError(null)
                         setFormData({ ...formData, email: e.target.value })
                       }}
                       className="pl-10 h-12 rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white transition-all"
@@ -223,7 +173,7 @@ export default function UserLoginPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between ml-1">
                     <Label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-slate-500">Mot de passe</Label>
-                    <button type="button" onClick={() => setShowContactModal(true)} className="text-xs font-bold text-blue-600 hover:text-blue-700">Oublié ?</button>
+                    <button type="button" onClick={() => (DEMO_MODE ? setShowContactModal(true) : router.push('/auth/forgot-password'))} className="text-xs font-bold text-blue-600 hover:text-blue-700">Oublié ?</button>
                   </div>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -235,7 +185,6 @@ export default function UserLoginPage() {
                       value={formData.password}
                       onChange={(e) => {
                         clearError()
-                        setError(null)
                         setFormData({ ...formData, password: e.target.value })
                       }}
                       className="pl-10 h-12 rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white transition-all"

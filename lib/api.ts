@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import { API_URL } from "./config";
 
 /* ======================================================
    STORAGE HELPERS
@@ -7,9 +8,12 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 const getStorage = (remember: boolean) => remember ? localStorage : sessionStorage;
 const getToken = (key: string) => localStorage.getItem(key) || sessionStorage.getItem(key);
 
+// Cookie lu uniquement par proxy.ts pour protéger les routes côté serveur.
+// "Secure" en HTTPS : le cookie n'est jamais envoyé en clair.
 const setClientCookie = (name: string, value: string, remember: boolean) => {
   if (typeof document === "undefined") return;
-  const base = `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax`;
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  const base = `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure}`;
   const withExpiry = remember ? `${base}; Max-Age=${60 * 60 * 24 * 30}` : base;
   document.cookie = withExpiry;
 };
@@ -19,12 +23,19 @@ const clearClientCookie = (name: string) => {
   document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`;
 };
 
+/**
+ * Enregistre les jetons. "remember" : localStorage + cookie de 30 jours ;
+ * sinon sessionStorage + cookie de session (effacés à la fermeture).
+ * Le refresh token n'est jamais mis en cookie : le proxy n'en a pas besoin,
+ * et il serait envoyé inutilement au serveur Next à chaque requête.
+ */
 export const saveTokens = (accessToken: string, refreshToken: string, remember: boolean) => {
+  // Un seul emplacement à la fois : pas de jeton "oublié" dans l'autre stockage
+  clearTokens();
   const storage = getStorage(remember);
   storage.setItem("accessToken", accessToken);
   storage.setItem("refreshToken", refreshToken);
   setClientCookie("accessToken", accessToken, remember);
-  setClientCookie("refreshToken", refreshToken, remember);
 };
 
 export const clearTokens = () => {
@@ -41,7 +52,7 @@ export const clearTokens = () => {
 ====================================================== */
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  baseURL: API_URL,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -122,7 +133,7 @@ api.interceptors.response.use(
       }
 
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh`,
+        `${API_URL}/api/auth/refresh`,
         { refreshToken },
         { headers: { "Content-Type": "application/json" } }
       );

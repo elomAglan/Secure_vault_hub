@@ -14,27 +14,31 @@ import {
 import { CreditCard, Download } from 'lucide-react'
 import { mockBillingInfo, mockPricingPlans } from '@/lib/mock-data'
 
+const DAY = 1000 * 60 * 60 * 24
+
+// Historique de démonstration (calculé une seule fois, pas à chaque rendu)
+const paymentHistory = [
+  {
+    date: new Date(Date.now() - DAY * 5),
+    amount: 99,
+    plan: 'Pro',
+    status: 'Paid',
+  },
+  {
+    date: new Date(Date.now() - DAY * 35),
+    amount: 99,
+    plan: 'Pro',
+    status: 'Paid',
+  },
+  {
+    date: new Date(Date.now() - DAY * 65),
+    amount: 99,
+    plan: 'Pro',
+    status: 'Paid',
+  },
+]
+
 export default function BillingPage() {
-  const paymentHistory = [
-    {
-      date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5),
-      amount: 99,
-      plan: 'Pro',
-      status: 'Paid',
-    },
-    {
-      date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 35),
-      amount: 99,
-      plan: 'Pro',
-      status: 'Paid',
-    },
-    {
-      date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 65),
-      amount: 99,
-      plan: 'Pro',
-      status: 'Paid',
-    },
-  ]
 
   return (
     <div className="space-y-8">

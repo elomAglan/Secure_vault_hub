@@ -1,101 +1,98 @@
 # SecureVault — Frontend
 
-Frontend de SecureVault, une plateforme d'authentification (Auth-as-a-Service) similaire à Clerk ou Auth0.
+[![CI](https://github.com/elomAglan/Secure_vault_hub/actions/workflows/ci.yml/badge.svg)](https://github.com/elomAglan/Secure_vault_hub/actions/workflows/ci.yml)
+
+Frontend de **SecureVault**, une plateforme d'authentification *as-a-service* (dans l'esprit de Clerk ou Auth0) : les développeurs créent un projet, récupèrent leurs clés et intègrent l'inscription, la connexion et l'OAuth à leur application grâce au SDK `@vaultsecure/js`.
+
+> **Mode démo.** Le backend n'est pas encore déployé publiquement. Par défaut, les formulaires de connexion et d'inscription affichent une fenêtre de contact au lieu d'appeler l'API (voir [Variables d'environnement](#variables-denvironnement)).
 
 ## Stack
 
-- **Next.js 14** (App Router)
-- **React + TypeScript**
-- **TailwindCSS**
-- **shadcn/ui**
-- **lucide-react**
-- **Zustand** (state management)
-- **Axios** (HTTP client)
-- **Framer Motion** (animations)
-- **Sonner** (notifications)
+| Domaine | Outils |
+|---|---|
+| Framework | **Next.js 16** (App Router), **React 19**, **TypeScript** (strict) |
+| UI | Tailwind CSS 3, composants shadcn/ui (Radix), lucide-react, Framer Motion |
+| État | Zustand |
+| HTTP | Axios, avec rafraîchissement automatique du jeton |
+| Notifications | Sonner |
+| Qualité | ESLint (`eslint-config-next`), `tsc --noEmit`, GitHub Actions |
 
-## Installation
+## Démarrage
+
+Prérequis : **Node.js 20.9+**.
+
 ```bash
-# Installer les dépendances
-npm install
-
-# Lancer le serveur de développement
-npm run dev
+npm ci
+cp .env.example .env.local   # puis adapter les valeurs
+npm run dev                  # http://localhost:3000
 ```
 
-Ouvrir dans le navigateur : http://localhost:3000
+## Scripts
 
-## Structure
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run start` | Sert le build de production |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Vérification TypeScript |
+| `npm run check` | Lint + typecheck + build (comme la CI) |
+
+## Variables d'environnement
+
+Modèle : [`.env.example`](./.env.example). Les variables `NEXT_PUBLIC_*` sont intégrées au code envoyé au navigateur : **n'y mettez jamais de secret**.
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | — | URL de l'API SecureVault |
+| `NEXT_PUBLIC_DEMO_MODE` | `true` | `false` pour que la connexion et l'inscription appellent réellement l'API |
+
+## Architecture
+
 ```
 app/
-  (marketing)/     landing, pricing, features, docs
-  auth/            login, signup, forgot-password, reset-password, oauth/callback
-  dashboard/       interface principale
-  overview/        projets, users, sessions, webhooks, team, settings
-  invite/          acceptation d'invitations d'équipe
-  docs/            documentation SDK
+  page.tsx, features/, pricing/, docs/, changelog/, contact/   site public
+  auth/        login, signup, forgot-password, reset-password,
+               verify-email, oauth/callback, profile
+  dashboard/   projets, utilisateurs, sessions, clés API, webhooks,
+               équipe, authentification, emails, logs, facturation
+  invite/      acceptation d'une invitation d'équipe
+  services/    appels API par domaine (projets, équipe, webhooks...)
 components/
-  ui/              composants shadcn/ui
-  shared/          composants réutilisables (header, logo, sidebar...)
+  ui/          composants shadcn/ui utilisés par l'application
+  shared/      composants transverses (logo, menu, fenêtre de démo...)
+  dashboard/   navbar et sidebar du dashboard
 lib/
-  api.ts           client Axios + intercepteurs JWT
-  auth.ts          appels API authentification
-  toast.ts         notifications
-store/
-  authStore.ts     état d'authentification (Zustand)
-  projectStore.ts  état des projets (Zustand)
-services/
-  teamService.ts   gestion d'équipe
-  webhookService.ts gestion des webhooks
-types/
-  project.ts       types TypeScript
+  api.ts       client Axios : jeton Bearer, rafraîchissement sur 401
+  auth.ts      connexion, inscription, déconnexion, mot de passe
+  config.ts    configuration publique (API, mode démo, liens de contact)
+store/         état global Zustand (auth, projets, webhooks)
+proxy.ts       protection des routes /dashboard, /overview, /first_app
 ```
 
-## Pages principales
+### Authentification
 
-| Route | Description |
-|-------|-------------|
-| `/` | Landing page |
-| `/pricing` | Tarifs |
-| `/features` | Fonctionnalités |
-| `/docs` | Documentation SDK |
-| `/auth/login` | Connexion (email + Google + GitHub) |
-| `/auth/signup` | Inscription |
-| `/auth/forgot-password` | Mot de passe oublié |
-| `/auth/reset-password` | Réinitialisation du mot de passe |
-| `/auth/oauth/callback` | Callback OAuth (Google/GitHub) |
-| `/dashboard` | Vue d'ensemble & statistiques |
-| `/overview/users` | Gestion des utilisateurs SDK |
-| `/overview/sessions` | Sessions actives |
-| `/overview/webhooks` | Configuration des webhooks |
-| `/overview/team` | Gestion d'équipe |
-| `/overview/settings` | Paramètres d'authentification |
-| `/invite/accept` | Acceptation d'invitation d'équipe |
-
-## Fonctionnalités
-
-- 🔐 **Authentification** — Email/password, Google OAuth, GitHub OAuth
-- 👥 **Gestion d'équipe** — Invitations, rôles (Owner/Admin/Member)
-- 🔑 **Clés API** — Clé publique et secrète par projet
-- 📊 **Dashboard** — Stats utilisateurs, sessions, connexions
-- 🪝 **Webhooks** — Configuration et test des webhooks
-- 📧 **Emails** — Reset password, invitations d'équipe
-- 🎨 **Thème** — Personnalisation par projet
-- 📦 **SDK** — `@vaultsecure/js` v1.0.3
+- Après connexion, les jetons sont stockés dans **`localStorage`** si « Se souvenir de moi » est coché, sinon dans **`sessionStorage`** (effacés à la fermeture du navigateur).
+- Un cookie `accessToken` (attribut `Secure` en HTTPS) permet à [`proxy.ts`](./proxy.ts) de rediriger vers `/auth/login` avant d'afficher une page protégée. Le refresh token n'est jamais mis en cookie.
+- Sur une réponse `401`, [`lib/api.ts`](./lib/api.ts) rafraîchit le jeton une seule fois, met en file d'attente les requêtes parallèles, puis les rejoue.
+- Après connexion, l'utilisateur revient à la page demandée (`?next=`), uniquement s'il s'agit d'un chemin interne.
+- Le callback OAuth efface immédiatement les jetons de l'URL et de l'historique du navigateur.
 
 ## SDK
+
 ```bash
 npm install @vaultsecure/js
 ```
+
 ```typescript
 import { SecureVault } from '@vaultsecure/js'
 
 const vault = new SecureVault({
   publicKey: 'pk_votre_cle_publique',
-  baseUrl: 'https://api.securevault.com'
+  baseUrl: 'https://api.securevault.com',
 })
 
-// Email/password
+// Email / mot de passe
 await vault.signUp({ firstName, lastName, email, password })
 await vault.signIn({ email, password })
 
@@ -104,22 +101,16 @@ vault.signInWithGoogle()
 vault.signInWithGithub()
 vault.handleOAuthCallback()
 
-// Reset password
+// Mot de passe oublié
 await vault.forgotPassword(email)
 await vault.resetPassword(token, newPassword)
 ```
 
-## Variables d'environnement
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8080
-```
-
 ## Contact
 
-- **Email** — Aglanelom0@gmail.com
-- **LinkedIn** — https://www.linkedin.com/in/elomaglan/
-- **WhatsApp** — +228 98801667
+- **Portfolio** : https://www.aglanelom.xyz/
+- **Email** : Aglanelom0@gmail.com
+- **LinkedIn** : https://www.linkedin.com/in/elomaglan/
+- **WhatsApp** : +228 98 80 16 67
 
----
-
-> Backend SecureVault disponible séparément — contactez-moi pour y accéder.
+> Le backend SecureVault (Spring Boot) est disponible séparément : contactez-moi pour y accéder.

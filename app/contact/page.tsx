@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card'
 import { MarketingHeader } from '@/components/marketing/header'
 import { Button } from '@/components/ui/button'
 import { 
-  Mail, MessageSquare, Shield, LifeBuoy, 
+  MessageSquare, Shield, LifeBuoy, 
   Send, MapPin, Phone, ArrowRight 
 } from 'lucide-react'
 import Link from 'next/link'

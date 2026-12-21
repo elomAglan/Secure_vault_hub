@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import { authApi, LoginData, RegisterData } from "@/lib/auth"
 import { appToast } from "@/lib/toast"
-import { saveTokens, clearTokens } from "@/lib/api"
+import { clearTokens } from "@/lib/api"
 
 interface User {
   email: string
@@ -17,7 +17,7 @@ interface AuthState {
   isLoading: boolean
   error: string | null
   register: (data: RegisterData) => Promise<void>
-  login: (data: LoginData, remember?: boolean) => Promise<void>
+  login: (data: LoginData) => Promise<void>
   logout: () => Promise<void>
   clearError: () => void
   setError: (message: string | null) => void
@@ -41,7 +41,6 @@ export const useAuthStore = create<AuthState>()(
           if (!response?.accessToken || !response?.refreshToken) {
             throw new Error("Réponse d'inscription invalide")
           }
-          saveTokens(response.accessToken, response.refreshToken, false)
           set({
             user: {
               email: response.email,
@@ -66,14 +65,13 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      login: async (data, remember = false) => {
+      login: async (data) => {
         set({ isLoading: true, error: null })
         try {
           const response = await authApi.login(data)
           if (!response?.accessToken || !response?.refreshToken) {
             throw new Error("Réponse de connexion invalide")
           }
-          saveTokens(response.accessToken, response.refreshToken, remember)
           set({
             user: {
               email: response.email,

@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card'
 import { MarketingHeader } from '@/components/marketing/header'
 import { Button } from '@/components/ui/button'
 import { 
-  Rocket, Bug, Zap, GitBranch, Calendar, ArrowRight, Star
+  Rocket, Zap, GitBranch, Star
 } from 'lucide-react'
 import Link from 'next/link'
 

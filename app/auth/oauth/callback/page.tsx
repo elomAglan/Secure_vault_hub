@@ -22,8 +22,12 @@ function OAuthCallbackContent() {
     const lastName = searchParams.get('lastName') ?? ''
     const error = searchParams.get('error')
 
+    // Les jetons arrivent dans l'URL : on les retire tout de suite de la barre
+    // d'adresse et de l'historique (sinon ils restent visibles et réutilisables).
+    window.history.replaceState(null, '', window.location.pathname)
+
     if (error || !accessToken || !refreshToken || !email) {
-      router.push('/auth/login?error=oauth_failed')
+      router.replace('/auth/login?error=oauth_failed')
       return
     }
 
@@ -34,7 +38,7 @@ function OAuthCallbackContent() {
       isAuthenticated: true,
     })
 
-    router.push('/dashboard')
+    router.replace('/dashboard')
   }, [searchParams, router])
 
   return (

@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Logo } from '@/components/shared/logo'
-import { authService } from '@/app/services/authService'
+import { authApi } from '@/lib/auth'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
@@ -53,7 +53,7 @@ function ResetPasswordContent() {
 
     setIsLoading(true)
     try {
-      await authService.resetPassword(resetToken, formData.password)
+      await authApi.resetPassword(resetToken, formData.password)
       setSubmitted(true)
     } catch (err: unknown) {
       const backendMessage =

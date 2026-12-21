@@ -38,7 +38,7 @@ export interface ResetPasswordData {
 
 export const authApi = {
   async register(data: RegisterData): Promise<AuthResponse> {
-    const { remember = true, ...payload } = data;
+    const { remember = false, ...payload } = data;
 
     const response = await api.post<AuthResponse>(
       "/api/auth/register",
@@ -55,7 +55,7 @@ export const authApi = {
   },
 
   async login(data: LoginData): Promise<AuthResponse> {
-    const { remember = true, ...payload } = data;
+    const { remember = false, ...payload } = data;
 
     const response = await api.post<AuthResponse>(
       "/api/auth/login",

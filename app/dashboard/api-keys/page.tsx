@@ -19,7 +19,7 @@ const cn = (...inputs: any[]) => inputs.filter(Boolean).join(' ')
 
 export default function ApiKeysPage() {
   const router = useRouter()
-  const { projects, fetchProjects, isLoading, error } = useProjectStore()
+  const { projects, fetchProjects, isLoading } = useProjectStore()
 
   const [selectedProjectId, setSelectedProjectId] = useState<string | number | null>(null)
   const [showSecret, setShowSecret] = useState(false)

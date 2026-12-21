@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, CheckCircle, Mail, Send } from 'lucide-react'
-import { authService } from '@/app/services/authService'
+import { authApi } from '@/lib/auth'
 
 export default function ForgotPasswordPage() {
   const mouseX = useMotionValue(0)
@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
     setError(null)
     setIsLoading(true)
     try {
-      await authService.forgotPassword(email)
+      await authApi.forgotPassword(email)
       setSubmitted(true)
     } catch {
       // On affiche le même message même en cas d'erreur

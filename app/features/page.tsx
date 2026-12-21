@@ -7,8 +7,7 @@ import { MarketingHeader } from '@/components/marketing/header'
 import { Button } from '@/components/ui/button'
 import { 
   Shield, Zap, Users, Lock, Code, 
-  BarChart3, Globe, Smartphone, ArrowRight 
-} from 'lucide-react'
+  BarChart3, Globe, Smartphone } from 'lucide-react'
 import Link from 'next/link'
 
 export default function FeaturesPage() {

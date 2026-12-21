@@ -16,12 +16,9 @@ import {
   Github,
   Twitter,
   ChevronRight,
-  Globe,
   Key,
-  Fingerprint,
   Cloud
 } from 'lucide-react'
-import { Card } from '@/components/ui/card'
 
 export default function LandingPage() {
   // Logic pour le suivi du curseur (Projecteur)

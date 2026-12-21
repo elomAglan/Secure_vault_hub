@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -53,11 +53,6 @@ export default function TeamPage() {
   const [invitationActionLoadingId, setInvitationActionLoadingId] = useState<number | null>(null)
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false)
   const [inviteEmail, setInviteEmail] = useState('')
-
-  const selectedProject = useMemo(
-    () => projects.find((project) => String(project.id) === selectedProjectId),
-    [projects, selectedProjectId]
-  )
 
   const isOwner = myRole === 'OWNER'
   const isAdminOrOwner = myRole === 'OWNER' || myRole === 'ADMIN'

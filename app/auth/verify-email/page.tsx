@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, CheckCircle, ArrowRight, RefreshCcw } from 'lucide-react'
+import { CheckCircle, ArrowRight, RefreshCcw } from 'lucide-react'
 
 export default function VerifyEmailPage() {
   // Animation du curseur (Spotlight)

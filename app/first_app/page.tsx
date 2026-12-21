@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import {
   ChevronRight, Layout, Mail, Chrome, Github,
-  User, Phone, ShieldCheck, Lock, Eye, Sun, Moon
+  ShieldCheck, Lock, Eye, Sun, Moon
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
