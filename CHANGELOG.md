@@ -7,6 +7,7 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 ## [Unreleased]
 
 ### Ajouté
+- Tests Vitest + Testing Library (72 tests) sur la couche d’authentification : proxy, jetons, rafraîchissement de session, store, page de connexion. Exécutés en CI avec seuils de couverture.
 - Fichiers de gouvernance : LICENSE (MIT), CODE_OF_CONDUCT, CONTRIBUTING, SECURITY, CHANGELOG, CODEOWNERS.
 - Modèles de Pull Request et d'Issue, configuration Dependabot.
 - CI GitHub Actions : lint, typecheck, build.
@@ -28,6 +29,9 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - `proxy.ts` n'accepte plus un cookie qui n'est pas un JWT comme session.
 - `/docs` : bloc de code recréé à chaque rendu ; `/dashboard/billing` : `Date.now()` appelé pendant le rendu.
 - Lien du portfolio mis à jour.
+
+### Sécurité
+- Next.js 16.1.6 → 16.5.3, axios → 1.22, PostCSS → 8.5.35 et dépendances indirectes mises à jour : 12 vulnérabilités connues corrigées (dont 1 critique dans Next.js), `npm audit` à 0.
 
 ### Supprimé
 - 31 composants UI, 2 hooks et un service en double inutilisés ; dépendances ramenées de 53 à 24.

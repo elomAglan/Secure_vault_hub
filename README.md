@@ -16,11 +16,11 @@ Frontend de **SecureVault**, une plateforme d'authentification *as-a-service* (d
 | État | Zustand |
 | HTTP | Axios, avec rafraîchissement automatique du jeton |
 | Notifications | Sonner |
-| Qualité | ESLint (`eslint-config-next`), `tsc --noEmit`, GitHub Actions |
+| Qualité | ESLint (`eslint-config-next`), `tsc --noEmit`, Vitest + Testing Library, GitHub Actions |
 
 ## Démarrage
 
-Prérequis : **Node.js 20.9+**.
+Prérequis : **Node.js 22+**.
 
 ```bash
 npm ci
@@ -37,7 +37,25 @@ npm run dev                  # http://localhost:3000
 | `npm run start` | Sert le build de production |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Vérification TypeScript |
-| `npm run check` | Lint + typecheck + build (comme la CI) |
+| `npm test` | Tests (Vitest) |
+| `npm run test:watch` | Tests en mode watch |
+| `npm run test:cov` | Tests avec couverture de code |
+| `npm run check` | Lint + typecheck + tests + build (comme la CI) |
+
+### Tests
+
+Les tests couvrent la couche d’authentification, la partie la plus sensible du frontend :
+
+| Fichier testé | Ce qui est vérifié |
+|---|---|
+| `proxy.ts` | Routes protégées, JWT expiré, absent ou invalide, redirection `?next=` |
+| `lib/api.ts` | Stockage des jetons (« Se souvenir de moi »), cookie, rafraîchissement automatique sur 401 |
+| `lib/auth.ts` | Appels de connexion, d’inscription et de déconnexion |
+| `lib/config.ts` | Protection contre les redirections ouvertes |
+| `store/authStore.ts` | État de session et messages d’erreur |
+| `app/auth/login` | Formulaire, mode démo et vraie connexion |
+
+La CI échoue si la couverture de ces fichiers passe sous les seuils de `vitest.config.mts`.
 
 ## Variables d'environnement
 

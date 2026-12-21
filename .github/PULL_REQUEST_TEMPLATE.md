@@ -15,6 +15,7 @@ Décrivez brièvement les changements et leur raison.
 
 - [ ] `npm run lint` : aucune erreur
 - [ ] `npm run typecheck` : aucune erreur
+- [ ] `npm test` : tous les tests passent (et nouveaux tests si la logique change)
 - [ ] `npm run build` : build de production réussi
 - [ ] Testé dans le navigateur (pages concernées, mobile compris)
 
