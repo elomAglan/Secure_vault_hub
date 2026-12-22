@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { CONTACT } from '@/lib/config'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Card } from '@/components/ui/card'
 import { MarketingHeader } from '@/components/marketing/header'
@@ -29,19 +30,19 @@ export default function ContactPage() {
       icon: MessageSquare, 
       title: 'Support Technique', 
       description: 'Besoin d’aide pour l’intégration ? Nos ingénieurs vous répondent.',
-      contact: 'support@securevault.com'
+      contact: CONTACT.email
     },
     { 
       icon: Shield, 
       title: 'Sécurité & Bug Bounty', 
       description: 'Signalez une vulnérabilité ou posez des questions sur la conformité.',
-      contact: 'security@securevault.com'
+      contact: CONTACT.email
     },
     { 
       icon: LifeBuoy, 
       title: 'Ventes & Partenariats', 
       description: 'Discutez de nos plans entreprise et des solutions sur mesure.',
-      contact: 'sales@securevault.com'
+      contact: CONTACT.email
     },
   ]
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SDK_BASE_URL } from '@/lib/config'
 import { motion } from 'framer-motion'
 import { Copy, Check, Globe, Lock, AlertCircle, Zap, Shield } from 'lucide-react'
 
@@ -143,7 +144,7 @@ export default function ApiDocsPage() {
             URL de base
           </h2>
           <code className="rounded-lg bg-white border border-slate-200 px-4 py-2 text-blue-600 font-mono text-sm shadow-sm inline-block">
-            https://api.securevault.com
+            {SDK_BASE_URL}
           </code>
         </section>
 
@@ -174,13 +175,13 @@ export default function ApiDocsPage() {
           <div className="relative group">
             <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-slate-100 text-sm">
               <code>{`# Endpoints SDK (publicKey dans l'URL)
-curl https://api.securevault.com/sdk/pk_votre_cle/auth/login
+curl ${SDK_BASE_URL}/sdk/pk_votre_cle/auth/login
 
 # Endpoints OAuth
-curl https://api.securevault.com/sdk/pk_votre_cle/oauth/google
+curl ${SDK_BASE_URL}/sdk/pk_votre_cle/oauth/google
 
 # Endpoints Admin (secretKey dans le header)
-curl https://api.securevault.com/sdk/admin/users \\
+curl ${SDK_BASE_URL}/sdk/admin/users \\
   -H "X-Secret-Key: sk_votre_cle_secrete"`}</code>
             </pre>
             <button

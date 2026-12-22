@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CONTACT } from '@/lib/config'
 import { motion } from 'framer-motion'
 import { 
   ShieldCheck, 
@@ -127,10 +128,10 @@ const securedEmail = vault.utils.mask(user.email)`}</code>
             Vous pensez avoir trouvé une faille ? Ne l'exploitez pas. Contactez-nous immédiatement.
           </p>
           <a 
-            href="mailto:security@securevault.com" 
+            href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Vulnérabilité SecureVault")}`} 
             className="text-sm font-bold text-red-600 hover:underline"
           >
-            security@securevault.com →
+            {CONTACT.email} →
           </a>
         </section>
       </motion.div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SDK_BASE_URL } from '@/lib/config'
 import { motion } from 'framer-motion'
 import { Copy, Check, Terminal, CheckCircle2, Lightbulb, Mail, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
@@ -125,7 +126,7 @@ export default function DocsPage() {
 
 export const vault = new SecureVault({
   publicKey: 'pk_votre_cle_publique',
-  baseUrl: 'https://api.securevault.com'
+  baseUrl: '${SDK_BASE_URL}'
 })`}
             />
           </section>
@@ -241,8 +242,8 @@ vault.signOut()`}
               code={`import { VaultAdmin } from '@vaultsecure/js'
 
 const admin = new VaultAdmin(
-  'sk_votre_cle_secrete',
-  'https://api.securevault.com'
+  process.env.SECUREVAULT_SECRET_KEY!, // clé secrète : serveur uniquement
+  '${SDK_BASE_URL}'
 )
 
 // Lister les utilisateurs

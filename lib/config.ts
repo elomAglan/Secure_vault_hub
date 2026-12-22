@@ -7,6 +7,12 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? ""
 
 /**
+ * URL affichée dans les exemples de code de la documentation : l'API réellement
+ * configurée, ou un exemple explicite à remplacer.
+ */
+export const SDK_BASE_URL = API_URL || "https://api.votre-domaine.com"
+
+/**
  * Mode démo : le backend n'est pas branché. Les formulaires de connexion et
  * d'inscription affichent une fenêtre de contact au lieu d'appeler l'API.
  * Activé par défaut ; mettre NEXT_PUBLIC_DEMO_MODE=false pour utiliser l'API.
@@ -14,6 +20,7 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? ""
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false"
 
 export const CONTACT = {
+  email: "aglanelom00@gmail.com",
   portfolioUrl: "https://www.aglanelom.xyz/",
   whatsappUrl: `https://wa.me/22898801667?text=${encodeURIComponent(
     "Bonjour, je viens de voir SecureVault et je veux plus d'informations",

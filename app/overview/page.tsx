@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { SDK_BASE_URL } from '@/lib/config'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
@@ -24,7 +25,7 @@ const SDK_CODE = `import { SecureVault } from '@vaultsecure/js'
 
 const vault = new SecureVault({
   publicKey: 'pk_votre_cle_publique',
-  baseUrl: 'https://api.securevault.com'
+  baseUrl: '${SDK_BASE_URL}'
 })
 
 // Inscription
@@ -54,8 +55,8 @@ const ADMIN_CODE = `import { VaultAdmin } from '@vaultsecure/js'
 
 // Initialiser avec votre clé SECRÈTE (backend uniquement !)
 const admin = new VaultAdmin(
-  'sk_votre_cle_secrete',
-  'https://api.securevault.com'
+  process.env.SECUREVAULT_SECRET_KEY!, // clé secrète : serveur uniquement
+  '${SDK_BASE_URL}'
 )
 
 // Lister tous les utilisateurs
@@ -82,14 +83,19 @@ const SDK_METHODS = [
   { method: 'vault.signOut()', desc: 'Déconnecter l\'utilisateur', returns: 'void' },
   { method: 'vault.getUser()', desc: 'Récupérer l\'utilisateur connecté', returns: 'VaultUser | null' },
   { method: 'vault.isSignedIn()', desc: 'Vérifier si l\'utilisateur est connecté', returns: 'boolean' },
+  { method: 'vault.getAccessToken()', desc: 'Jeton à envoyer à votre backend', returns: 'string | null' },
+  { method: 'vault.onAuthStateChange(cb)', desc: 'Être notifié des connexions et déconnexions', returns: '() => void' },
 ]
 
 const ADMIN_METHODS = [
   { method: 'admin.getUsers()', desc: 'Lister tous les utilisateurs du projet', returns: 'Promise<AdminUser[]>' },
+  { method: 'admin.searchUsers({ query, page, size })', desc: 'Rechercher avec pagination', returns: 'Promise<PagedUsers>' },
   { method: 'admin.verifyToken(token)', desc: 'Vérifier un token JWT', returns: 'Promise<TokenVerification>' },
   { method: 'admin.disableUser(email)', desc: 'Désactiver un utilisateur', returns: 'Promise<void>' },
   { method: 'admin.enableUser(email)', desc: 'Réactiver un utilisateur', returns: 'Promise<void>' },
   { method: 'admin.deleteUser(email)', desc: 'Supprimer un utilisateur', returns: 'Promise<void>' },
+  { method: 'admin.getSessions({ page, size })', desc: 'Lister les sessions', returns: 'Promise<PagedSessions>' },
+  { method: 'admin.revokeSession(id)', desc: 'Révoquer une session', returns: 'Promise<void>' },
 ]
 
 export default function DocumentationPage() {

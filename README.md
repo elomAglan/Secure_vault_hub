@@ -108,7 +108,7 @@ import { SecureVault } from '@vaultsecure/js'
 
 const vault = new SecureVault({
   publicKey: 'pk_votre_cle_publique',
-  baseUrl: 'https://api.securevault.com',
+  baseUrl: 'https://api.votre-domaine.com', // URL de votre Vault_backend (obligatoire)
 })
 
 // Email / mot de passe
